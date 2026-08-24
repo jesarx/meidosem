@@ -83,6 +83,7 @@ html.dark {
 .text-terracotta-700 { color: var(--terracotta-700); }
 .hover\:text-terracotta-600:hover { color: var(--terracotta-600); }
 .hover\:bg-terracotta-700:hover { background-color: var(--terracotta-700); }
+.hover\:bg-terracotta-100:hover { background-color: var(--terracotta-100); }
 .hover\:border-terracotta-300:hover { border-color: var(--terracotta-300); }
 
 /* Custom gradients */
@@ -140,6 +141,7 @@ html.dark {
 
 /* Hover states */
 .dark .hover\:text-terracotta-600:hover { color: var(--terracotta-400); }
+.dark .hover\:bg-terracotta-100:hover { background-color: #321f17; }
 .dark .hover\:border-terracotta-300:hover { border-color: var(--terracotta-600); }
 
 /* Disabled button in dark mode */
