@@ -57,9 +57,29 @@ eleventyComputed:
         </dl>
 
         {% if book.buyLink %}
-          <a href="{{ book.buyLink }}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-md bg-terracotta-600 text-white hover:bg-terracotta-700 font-medium border border-terracotta-600 transition-colors">
-            Comprar
-          </a>
+          {% set mailSubject = ("Pedido: " ~ book.title) | urlencode %}
+          <div class="rounded-lg border border-terracotta-200 bg-terracotta-50 p-6">
+            <h2 class="text-xs uppercase tracking-wider text-terracotta-600 mb-4">Dónde conseguirlo</h2>
+
+            <p class="text-warm-gray-700 leading-relaxed mb-2">
+              <span class="font-medium text-warm-gray-800">Desde México:</span>
+              compra directa con nosotros, escríbenos a
+              <a href="mailto:{{ site.email }}?subject={{ mailSubject }}" class="text-terracotta-700 underline underline-offset-2 hover:text-terracotta-600">{{ site.email }}</a>.
+            </p>
+            <p class="text-warm-gray-700 leading-relaxed mb-5">
+              <span class="font-medium text-warm-gray-800">Desde el resto del mundo:</span>
+              disponible en BuscaLibre con envío internacional.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <a href="mailto:{{ site.email }}?subject={{ mailSubject }}" class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-terracotta-600 text-white hover:bg-terracotta-700 font-medium border border-terracotta-600 transition-colors">
+                Escríbenos para comprar
+              </a>
+              <a href="{{ book.buyLink }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-white text-terracotta-700 hover:bg-terracotta-100 font-medium border border-terracotta-600 transition-colors">
+                Comprar en BuscaLibre
+              </a>
+            </div>
+          </div>
         {% else %}
           <button type="button" disabled class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-md bg-warm-gray-300 text-warm-gray-700 cursor-not-allowed font-medium border" title="El enlace de compra aún no está disponible">
             Próximamente a la venta
