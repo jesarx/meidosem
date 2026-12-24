@@ -65,6 +65,7 @@ html.dark {
 
 .bg-warm-gray-50 { background-color: var(--warm-gray-50); }
 .bg-warm-gray-100 { background-color: var(--warm-gray-100); }
+.bg-warm-gray-300 { background-color: var(--warm-gray-300); }
 .bg-warm-gray-900 { background-color: var(--warm-gray-900); }
 .text-warm-gray-300 { color: var(--warm-gray-300); }
 .text-warm-gray-400 { color: var(--warm-gray-400); }
@@ -81,7 +82,8 @@ html.dark {
 .border-terracotta-600 { border-color: var(--terracotta-600); }
 .text-terracotta-600 { color: var(--terracotta-600); }
 .text-terracotta-700 { color: var(--terracotta-700); }
-.hover\:text-terracotta-600:hover { color: var(--terracotta-600); }
+.hover\:text-terracotta-600:hover,
+.group:hover .group-hover\:text-terracotta-600 { color: var(--terracotta-600); }
 .hover\:bg-terracotta-700:hover { background-color: var(--terracotta-700); }
 .hover\:bg-terracotta-100:hover { background-color: var(--terracotta-100); }
 .hover\:border-terracotta-300:hover { border-color: var(--terracotta-300); }
@@ -140,7 +142,8 @@ html.dark {
 .dark .border-warm-gray-700 { border-color: #2a2624; }
 
 /* Hover states */
-.dark .hover\:text-terracotta-600:hover { color: var(--terracotta-400); }
+.dark .hover\:text-terracotta-600:hover,
+.dark .group:hover .group-hover\:text-terracotta-600 { color: var(--terracotta-400); }
 .dark .hover\:bg-terracotta-100:hover { background-color: #321f17; }
 .dark .hover\:border-terracotta-300:hover { border-color: var(--terracotta-600); }
 
@@ -240,3 +243,44 @@ body.modal-open {
 .logo-dark { display: none; }
 .dark .logo-light { display: none; }
 .dark .logo-dark { display: inline-block; }
+
+/* Rows of cards: centered, so one or two cards don't leave a hole */
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+.card-row--start { justify-content: flex-start; }
+.card-row__item { width: 100%; }
+@media (min-width: 640px) {
+  .card-row__item { width: calc((100% - 2rem) / 2); }
+}
+@media (min-width: 1024px) {
+  .card-row__item { width: calc((100% - 4rem) / 3); }
+}
+
+/* Current section in the navigation */
+.nav-link[aria-current="page"] { color: var(--terracotta-700); }
+.dark .nav-link[aria-current="page"] { color: var(--terracotta-400); }
+
+/* Keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--terracotta-600);
+  outline-offset: 2px;
+}
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 60;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  background-color: var(--terracotta-700);
+  color: #ffffff;
+}
+.skip-link:focus { top: 0.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

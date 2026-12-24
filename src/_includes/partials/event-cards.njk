@@ -1,0 +1,18 @@
+<div class="card-row">
+  {% for event in eventList %}
+    <button type="button"
+            class="card-row__item group block text-left bg-white rounded-lg overflow-hidden border border-sage-200 shadow-sm hover:shadow-md transition-all duration-200"
+            data-lightbox-src="{{ event.poster }}"
+            data-lightbox-alt="Cartel de {{ event.title }}, {{ event.place }}">
+      <div class="aspect-[4/3] bg-sage-100 overflow-hidden">
+        <img src="{{ event.thumb }}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">
+      </div>
+      <div class="p-5">
+        <h3 class="text-xl font-semibold text-warm-gray-800">{{ event.title }}</h3>
+        <p class="text-sage-700 mt-1 text-sm">{{ event.place }}</p>
+        <p class="text-sage-700 mt-1 text-sm"><time datetime="{{ event.date }}">{{ event.date | formatDate }}</time></p>
+        <p class="text-terracotta-700 mt-3 text-sm font-medium">Ver cartel</p>
+      </div>
+    </button>
+  {% endfor %}
+</div>

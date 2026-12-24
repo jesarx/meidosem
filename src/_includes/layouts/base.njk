@@ -3,7 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
+  {% set pageTitle = fullTitle or (title ~ " · " ~ site.title) %}
+  {% set pageDescription = description or site.metaDescription %}
+  {% set pageUrl = page.url | absoluteUrl %}
+  {% set pageImage = (shareImage or "/images/og/meidosem.jpg") | absoluteUrl %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  <link rel="canonical" href="{{ pageUrl }}">
+
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:type" content="{{ ogType or 'website' }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:url" content="{{ pageUrl }}">
+  <meta property="og:image" content="{{ pageImage }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/images/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+
+  {% if book %}<script type="application/ld+json">{{ book | bookSchema | toJsonLd | safe }}</script>
+  {% elif author %}<script type="application/ld+json">{{ author | authorSchema | toJsonLd | safe }}</script>
+  {% elif page.url == "/" %}<script type="application/ld+json">{{ site | organizationSchema | toJsonLd | safe }}</script>
+  {% endif %}
   <script>
     (function () {
       try {
@@ -18,18 +44,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    if (window.tailwind) {
-      tailwind.config = { darkMode: 'class' };
-    }
-  </script>
-  <link rel="stylesheet" href="/css/globals.css">
+  <link rel="stylesheet" href="/css/tailwind.css?v={{ buildId }}">
+  <link rel="stylesheet" href="/css/globals.css?v={{ buildId }}">
 </head>
 <body class="font-sans">
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
   {% include "partials/navbar.njk" %}
 
-  <main class="min-h-screen">
+  <main id="contenido" class="min-h-screen">
     {{ content | safe }}
   </main>
 
@@ -37,13 +59,16 @@
 
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada" hidden>
     <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Cerrar">&times;</button>
-    <img id="lightbox-img" class="lightbox__img" src="" alt="">
+    <img id="lightbox-img" class="lightbox__img" alt="">
   </div>
 
   <script>
     function toggleMobileMenu() {
       const mobileMenu = document.getElementById('mobile-menu');
-      mobileMenu.classList.toggle('hidden');
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      const button = document.getElementById('mobile-menu-button');
+      button.setAttribute('aria-expanded', String(!isHidden));
+      button.setAttribute('aria-label', isHidden ? 'Abrir menú' : 'Cerrar menú');
     }
 
     document.querySelectorAll('.theme-toggle').forEach((btn) => {
@@ -61,6 +86,7 @@
       const lightboxImg = document.getElementById('lightbox-img');
       const lightboxClose = document.getElementById('lightbox-close');
       if (!lightbox || !lightboxImg) return;
+      let lastTrigger = null;
 
       function openLightbox(src, alt) {
         if (!src) return;
@@ -69,18 +95,21 @@
         lightbox.hidden = false;
         lightbox.classList.add('is-open');
         document.body.classList.add('modal-open');
+        lightboxClose.focus();
       }
       function closeLightbox() {
         lightbox.classList.remove('is-open');
         lightbox.hidden = true;
         document.body.classList.remove('modal-open');
-        lightboxImg.src = '';
+        lightboxImg.removeAttribute('src');
+        if (lastTrigger) lastTrigger.focus();
       }
 
       document.addEventListener('click', (e) => {
         const trigger = e.target.closest('[data-lightbox-src]');
         if (trigger) {
           e.preventDefault();
+          lastTrigger = trigger;
           openLightbox(trigger.dataset.lightboxSrc, trigger.dataset.lightboxAlt);
         }
       });
