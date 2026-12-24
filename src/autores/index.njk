@@ -1,6 +1,7 @@
 ---
 layout: layouts/base.njk
 title: Autores
+description: "Autores de Meidosem Ediciones: Samuel Cedillo, compositor, y Florence Anne Malfatto, escritora y traductora."
 permalink: /autores/
 ---
 
@@ -8,11 +9,14 @@ permalink: /autores/
   <div class="max-w-6xl mx-auto">
     <h1 class="text-4xl font-bold text-warm-gray-800 text-center mb-4">Autores</h1>
     <span class="block w-16 h-1 bg-terracotta-600 rounded-full mx-auto mb-12"></span>
-    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="grid gap-8 md:grid-cols-2 max-w-4xl mx-auto">
       {% for author in authors %}
         <a href="/autores/{{ author.slug }}/" class="group block bg-white rounded-lg overflow-hidden border border-terracotta-200 shadow-sm hover:shadow-md hover:border-terracotta-300 transition-all duration-200">
-          <div class="p-5">
-            <h3 class="text-xl font-semibold text-warm-gray-800 group-hover:text-terracotta-600 transition-colors">{{ author.name }}</h3>
+          <div class="p-6">
+            <h2 class="text-xl font-semibold text-warm-gray-800 group-hover:text-terracotta-600 transition-colors">{{ author.name }}</h2>
+            {% if author.origin %}<p class="text-sm text-sage-700 mt-1">{{ author.origin }}</p>{% endif %}
+            <p class="text-warm-gray-700 leading-relaxed mt-3 line-clamp-4">{{ author.bio | striptags }}</p>
+            <p class="text-terracotta-700 mt-3 text-sm font-medium">Leer semblanza</p>
           </div>
         </a>
       {% endfor %}

@@ -1,0 +1,9 @@
+<a href="/catalogo/{{ book.slug }}/" class="card-row__item group block bg-white rounded-lg overflow-hidden border border-terracotta-200 shadow-sm hover:shadow-md hover:border-terracotta-300 transition-all duration-200">
+  <div class="aspect-[2/3] bg-terracotta-50 overflow-hidden">
+    <img src="{{ book.cover }}" alt="Portada de {{ book.title }}, de {{ book.author }}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300">
+  </div>
+  <div class="p-5">
+    <h2 class="text-xl font-semibold text-warm-gray-800 group-hover:text-terracotta-600 transition-colors">{{ book.title }}</h2>
+    <p class="text-terracotta-700 mt-1">de {{ book.author }}</p>
+  </div>
+</a>

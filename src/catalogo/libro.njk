@@ -4,19 +4,23 @@ pagination:
   data: books
   size: 1
   alias: book
+  addAllPagesToCollections: true
 permalink: "/catalogo/{{ book.slug }}/"
 eleventyComputed:
-  title: "{{ book.title }}"
+  title: "{{ book.title }}, de {{ book.author }}"
+  description: "{{ book.metaDescription }}"
+  shareImage: "{{ book.shareImage }}"
+ogType: book
 ---
 
 <section class="px-8 py-16 sm:px-20 bg-gradient-to-b from-terracotta-50 to-white">
   <div class="max-w-5xl mx-auto">
-    <a href="/catalogo/" class="inline-block text-sm text-terracotta-600 hover:text-terracotta-700 mb-8">← Volver al catálogo</a>
+    <a href="/catalogo/" class="inline-block text-sm text-terracotta-700 hover:text-terracotta-600 mb-8">← Volver al catálogo</a>
 
     <div class="grid gap-10 md:grid-cols-2 items-start">
       <div>
         <div class="aspect-[2/3] bg-terracotta-50 rounded-lg overflow-hidden border border-terracotta-200 shadow-sm">
-          <img src="{{ book.cover }}" alt="Portada de {{ book.title }}" class="w-full h-full object-cover">
+          <img src="{{ book.cover }}" alt="Portada de {{ book.title }}, de {{ book.author }}" fetchpriority="high" class="w-full h-full object-cover">
         </div>
       </div>
 
@@ -31,53 +35,57 @@ eleventyComputed:
 
         <dl class="grid grid-cols-2 gap-4 text-sm text-warm-gray-700 mb-8">
           <div>
-            <dt class="uppercase tracking-wider text-xs text-terracotta-600">ISBN</dt>
+            <dt class="uppercase tracking-wider text-xs text-terracotta-700">ISBN</dt>
             <dd>{{ book.isbn }}</dd>
           </div>
           <div>
-            <dt class="uppercase tracking-wider text-xs text-terracotta-600">Páginas</dt>
+            <dt class="uppercase tracking-wider text-xs text-terracotta-700">Páginas</dt>
             <dd>{{ book.pages }}</dd>
           </div>
           <div>
-            <dt class="uppercase tracking-wider text-xs text-terracotta-600">Año</dt>
+            <dt class="uppercase tracking-wider text-xs text-terracotta-700">Año</dt>
             <dd>{{ book.year }}</dd>
           </div>
           <div>
-            <dt class="uppercase tracking-wider text-xs text-terracotta-600">Idioma</dt>
+            <dt class="uppercase tracking-wider text-xs text-terracotta-700">Idioma</dt>
             <dd>{{ book.language }}</dd>
           </div>
           <div>
-            <dt class="uppercase tracking-wider text-xs text-terracotta-600">Formato</dt>
+            <dt class="uppercase tracking-wider text-xs text-terracotta-700">Formato</dt>
             <dd>{{ book.format }}</dd>
           </div>
           <div>
-            <dt class="uppercase tracking-wider text-xs text-terracotta-600">Precio</dt>
+            <dt class="uppercase tracking-wider text-xs text-terracotta-700">Precio</dt>
             <dd>{{ book.price }}</dd>
           </div>
         </dl>
 
-        {% if book.buyLink %}
+        {% if book.forSale %}
           {% set mailSubject = ("Pedido: " ~ book.title) | urlencode %}
           <div class="rounded-lg border border-terracotta-200 bg-terracotta-50 p-6">
-            <h2 class="text-xs uppercase tracking-wider text-terracotta-600 mb-4">Dónde conseguirlo</h2>
+            <h2 class="text-xs uppercase tracking-wider text-terracotta-700 mb-4">Dónde conseguirlo</h2>
 
-            <p class="text-warm-gray-700 leading-relaxed mb-2">
-              <span class="font-medium text-warm-gray-800">Desde México:</span>
-              compra directa con nosotros, escríbenos a
+            <p class="text-warm-gray-700 leading-relaxed {% if book.buyLink %}mb-2{% else %}mb-5{% endif %}">
+              {% if book.buyLink %}<span class="font-medium text-warm-gray-800">Desde México:</span> compra{% else %}Compra{% endif %}
+              directa con nosotros, escríbenos a
               <a href="mailto:{{ site.email }}?subject={{ mailSubject }}" class="text-terracotta-700 underline underline-offset-2 hover:text-terracotta-600">{{ site.email }}</a>.
             </p>
+            {% if book.buyLink %}
             <p class="text-warm-gray-700 leading-relaxed mb-5">
               <span class="font-medium text-warm-gray-800">Desde el resto del mundo:</span>
               disponible en BuscaLibre con envío internacional.
             </p>
+            {% endif %}
 
             <div class="flex flex-col sm:flex-row gap-3">
-              <a href="mailto:{{ site.email }}?subject={{ mailSubject }}" class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-terracotta-600 text-white hover:bg-terracotta-700 font-medium border border-terracotta-600 transition-colors">
+              <a href="mailto:{{ site.email }}?subject={{ mailSubject }}" class="inline-flex items-center justify-center px-5 py-3 rounded-md text-sm bg-terracotta-600 text-white hover:bg-terracotta-700 font-medium border border-terracotta-600 transition-colors">
                 Escríbenos para comprar
               </a>
-              <a href="{{ book.buyLink }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-white text-terracotta-700 hover:bg-terracotta-100 font-medium border border-terracotta-600 transition-colors">
+              {% if book.buyLink %}
+              <a href="{{ book.buyLink }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-3 rounded-md text-sm bg-white text-terracotta-700 hover:bg-terracotta-100 font-medium border border-terracotta-600 transition-colors">
                 Comprar en BuscaLibre
               </a>
+              {% endif %}
             </div>
           </div>
         {% else %}
@@ -95,9 +103,9 @@ eleventyComputed:
           {% for img in book.gallery %}
             <button type="button"
                     class="group block aspect-square bg-terracotta-50 rounded-lg overflow-hidden border border-terracotta-200 p-0"
-                    data-lightbox-src="{{ img }}"
-                    data-lightbox-alt="Foto de {{ book.title }}">
-              <img src="{{ img }}" alt="Foto de {{ book.title }}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
+                    data-lightbox-src="{{ img.src }}"
+                    data-lightbox-alt="{{ img.alt }}">
+              <img src="{{ img.thumb }}" alt="{{ img.alt }}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300">
             </button>
           {% endfor %}
         </div>
